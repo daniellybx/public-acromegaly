@@ -34,7 +34,8 @@ This repository focuses exclusively on the acromegaly cohort. It was split out f
 │       └── translation_en.R                     # English labels and file names for exported outputs
 ├── scripts/
 │   ├── acromegalia_download_medicamentos.py             # Downloads APAC Medications (AM) data from DATASUS
-│   └── acromegalia_download_producao_ambulatorial.py     # Downloads Outpatient Production (PA) data from DATASUS
+│   ├── acromegalia_download_producao_ambulatorial.py     # Downloads Outpatient Production (PA) data from DATASUS
+│   └── acromegalia_process_tabnet_population.py          # Converts the TabNet 2024 population-by-state extraction into a clean CSV
 ├── resultados/
 │   └── third_review/       # Current tables (.xlsx) and figures (.png) supporting the manuscript
 └── requirements.txt        # Python dependencies for the download scripts
@@ -54,6 +55,8 @@ Data is sourced from **DATASUS** (Brazilian Ministry of Health) via the [PySUS](
 - **Outpatient Production (PA)** - outpatient procedure records
 
 Records are identified via SIGTAP procedure codes for acromegaly treatment medications (octreotide, lanreotide, cabergoline). Patient-level identifiers (CNS) are provided by DATASUS already de-identified/obfuscated in the source extracts.
+
+Rate denominators are the **2024 resident population by state** from [TabNet/DATASUS](https://tabnet.datasus.gov.br/cgi/tabcgi.exe?ibge/cnv/popsvs2024br.def) (Row = Unidade da Federação; Content = População residente; Period = 2024; no additional filters; downloaded 15/12/2026; Brazil total = 212,583,750). The original extraction is kept in `data/raw/ibge_cnv_popsvs2024br200339201_87_254_27.csv`. `scripts/acromegalia_process_tabnet_population.py` converts it into `data/processed/tabnet_resident_population_uf_2024.csv`, which the notebooks read.
 
 ## Getting started
 
@@ -120,7 +123,7 @@ Main changes:
 - **Figures and tables**: Figure 2 now shows recorded monthly dispensing (with combinations and a "No dispensing record" category); the flowchart (Figure 1) was rebuilt; Table 4 uses mutually exclusive categories; the SIGTAP code table, the extraction window and age percentages with both denominators were added.
 - **Error fix**: race/colour codes 03 and 04 (Brown/Asian) were swapped in `acromegalia_analise_medicamentos.ipynb`.
 - **Equity (10/11/2026)**: the equity analysis (Table 3) is in `acromegalia_analise_equidade.ipynb`. The notebook rebuilds the 4,231-patient cohort and writes only `tabela_equidade.xlsx`. Federal District administrative-region codes are grouped into Brasília (IBGE 530010).
-- **Population (10/11/2026)**: rate denominators are the 2024 population estimates from TabNet/DATASUS (accessed 25/08/2025).
+- **Population (15/12/2026)**: the earlier denominators had been typed by hand and matched the IBGE 2021 estimates (Brazil = 213,317,639), not the 2024 estimates cited in the manuscript. They were replaced by the 2024 TabNet/DATASUS extraction (Brazil = 212,583,750; see *Data source*), which the notebooks now read from file. The state of residence map caption was corrected from "Tabnet 2025" to "TabNet/DATASUS 2024".
 
 ## License
 
